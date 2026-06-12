@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Agent - Đa Đám Mây</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div id="sidebar">
+        <button class="new-chat-btn" onclick="startNewChat()">+ Cuộc trò chuyện mới</button>
+        
+        <div class="model-box" style="margin-top: 15px;">
+            <label for="model-select">Bộ não AI xử lý:</label>
+            <select id="model-select">
+                <optgroup label="Hệ sinh thái Google">
+                    <option value="gemini-2.5-flash">Gemini 2.5 Flash </option>
+                    <option value="gemini-3.5-flash">Gemini 3.5 Flash </option>
+                </optgroup>
+                <optgroup label="Hệ sinh thái OpenAI">
+                    <option value="gpt-4o-mini">ChatGPT-4o Mini </option>
+                    <option value="gpt-4o">ChatGPT-4o </option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <hr style="border-color: #333; margin: 15px 0;">
+
+        <div class="add-source-btn" onclick="document.getElementById('file-input').click()">
+            <span>➕ Thêm nguồn tài liệu</span>
+        </div>
+        <input type="file" id="file-input" accept=".xlsx, .xls, .pdf" multiple onchange="handleFileSelect(event)">
+        <div id="selected-files-list"></div>
+        
+        <div id="analysis-actions">
+            <button class="action-btn" onclick="uploadFiles('tong_quan')">📊 Phân tích tổng quan</button>
+            <button class="action-btn" onclick="uploadFiles('thong_ke')">📈 Thống kê số liệu</button>
+            <button class="action-btn btn-full" onclick="uploadFiles('day_du')">📑 Lập báo cáo đầy đủ</button>
+        </div>
+        
+        <hr style="border-color: #333; margin: 15px 0;">
+        
+        <h3 style="font-size: 13px; color: #888; margin-bottom: 10px; text-transform: uppercase;">Lịch sử trò chuyện</h3>
+        <div id="history-list"></div>
+    </div>
+
+    <div id="main">
+        <div class="header">
+            <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+            <span id="header-title">Trợ lý AI Phân Tích Dữ Liệu</span>
+        </div>
+        
+        <div id="chat-box"></div>
+        
+        <div id="loading">🚀 Đang đẩy dữ liệu lên siêu máy tính đám mây, vui lòng đợi...</div>
+
+        <div id="input-area">
+            <input type="text" id="user-input" placeholder="Hỏi AI bất kỳ điều kiện gì về file của bạn..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
